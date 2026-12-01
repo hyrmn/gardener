@@ -1,4 +1,12 @@
-bin/
-dist/
-*.test
-*.out
+# Build output
+/bin/
+/dist/
+/gardener
+/gardener.exe
+
+# Test output
+/coverage.out
+
+# Editor files
+*.swp
+*~
