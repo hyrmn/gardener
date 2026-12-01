@@ -273,6 +273,22 @@ func TestAnalyzeTags(t *testing.T) {
 	}
 }
 
+func TestAnalyzeDeadEndsSameLineOrder(t *testing.T) {
+	n, r := note("a.md", base, nil, nil)
+	r.Links = []scan.Link{
+		{Raw: "missing-a", Target: "missing-a", Kind: scan.LinkWiki, Line: 2},
+		{Raw: "missing-b", Target: "missing-b", Kind: scan.LinkWiki, Line: 2},
+	}
+	got := analyze([]vault.Note{n}, []scan.Result{r}, Options{StaleMonths: 6, Now: base})
+	want := []DeadEnd{
+		{File: "a.md", Line: 2, Target: "missing-a"},
+		{File: "a.md", Line: 2, Target: "missing-b"},
+	}
+	if !reflect.DeepEqual(got.DeadEnds, want) {
+		t.Errorf("DeadEnds = %+v, want %+v (left-to-right order on same line)", got.DeadEnds, want)
+	}
+}
+
 func TestAnalyzeWorkedExample(t *testing.T) {
 	alpha, ar := note("alpha.md", base, []string{"shared", "hub"}, nil)
 	ar.Links = []scan.Link{

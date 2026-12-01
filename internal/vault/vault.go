@@ -127,10 +127,6 @@ func frontmatterTags(block []string) []string {
 					add(f)
 				}
 			}
-		case []string:
-			for _, s := range t {
-				add(s)
-			}
 		case []any:
 			for _, e := range t {
 				if s, ok := e.(string); ok {

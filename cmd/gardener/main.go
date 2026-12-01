@@ -29,6 +29,10 @@ func main() {
 		flag.Usage()
 		os.Exit(2)
 	}
+	if *staleMonths < 0 {
+		fmt.Fprintf(os.Stderr, "gardener: --stale-months must not be negative\n")
+		os.Exit(2)
+	}
 	root := "."
 	if flag.NArg() == 1 {
 		root = flag.Arg(0)

@@ -79,6 +79,32 @@ func TestScanLinks(t *testing.T) {
 			want:    nil,
 		},
 		{
+			name:     "percent pair inside code span is not a comment",
+			content:  "`%%` [[real]] #tag",
+			want:     []Link{{Raw: "real", Target: "real", Kind: LinkWiki, Line: 1}},
+			wantTags: []string{"tag"},
+		},
+		{
+			name:    "comment pair after code span still masks",
+			content: "`x` %%[[hidden]]%%",
+			want:    nil,
+		},
+		{
+			name:    "comment mask ends at pair",
+			content: "`x` %%[[masked]]%% [[real]]",
+			want:    []Link{{Raw: "real", Target: "real", Kind: LinkWiki, Line: 1}},
+		},
+		{
+			name:    "md image embed is LinkEmbed",
+			content: "![alt](note.md)",
+			want:    []Link{{Raw: "note.md", Target: "note.md", Kind: LinkEmbed, Line: 1}},
+		},
+		{
+			name:    "md without bang stays LinkMD",
+			content: "[t](note.md)",
+			want:    []Link{{Raw: "note.md", Target: "note.md", Kind: LinkMD, Line: 1}},
+		},
+		{
 			name:    "md basic",
 			content: "[Alpha](alpha.md)",
 			want:    []Link{{Raw: "alpha.md", Target: "alpha.md", Kind: LinkMD, Line: 1}},

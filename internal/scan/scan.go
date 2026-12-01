@@ -140,8 +140,24 @@ func lineMasks(line string) []span {
 			break
 		}
 		start := off + k
-		if l := strings.Index(line[start+2:], "%%"); l >= 0 {
-			end := start + 2 + l + 2
+		if masked(spans, start) {
+			off = start + 2
+			continue
+		}
+		end := -1
+		for j := start + 2; j < len(line); {
+			l := strings.Index(line[j:], "%%")
+			if l < 0 {
+				break
+			}
+			if masked(spans, j+l) {
+				j += l + 2
+				continue
+			}
+			end = j + l + 2
+			break
+		}
+		if end >= 0 {
 			spans = append(spans, span{start, end})
 			off = end
 		} else {
@@ -246,7 +262,11 @@ func mdLinks(line string, masks []span, lineNo int) []lineLink {
 		if !strings.HasSuffix(strings.ToLower(target), ".md") {
 			continue
 		}
-		out = append(out, lineLink{pos: loc[0], link: Link{Raw: raw, Target: target, Kind: LinkMD, Line: lineNo}})
+		kind := LinkMD
+		if loc[0] > 0 && line[loc[0]-1] == '!' && !masked(masks, loc[0]-1) {
+			kind = LinkEmbed
+		}
+		out = append(out, lineLink{pos: loc[0], link: Link{Raw: raw, Target: target, Kind: kind, Line: lineNo}})
 	}
 	return out
 }

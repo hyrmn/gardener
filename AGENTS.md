@@ -66,6 +66,8 @@ focused, table-driven tests alongside the package being changed.
   body line. Scan skips lines before it.
 - Frontmatter is parsed with `gopkg.in/yaml.v3`; malformed YAML degrades
   to no frontmatter tags but the region is still consumed.
+- `Note.Title` (first body H1, filename-stem fallback) is model metadata
+  for future output formats; no report or JSON field surfaces it yet.
 - Dot-directories are skipped except the root the user passed. Symlinks
   are never followed (WalkDir default plus an explicit check). The `.md`
   extension matches case-insensitively. Walk and read errors are fatal

@@ -48,8 +48,6 @@ Orphans, dead ends, and singleton tags are always listed in full.
 - Dead ends are reported with the file, line number, and target as written.
 - Tags come from the frontmatter `tags`/`tag` keys and inline `#tags`.
   Colors (`#fff`), digit-start tags (`#123`), and URL fragments are not tags.
-- Titles are the first body H1; notes without one fall back to the
-  filename.
 
 ## Output
 

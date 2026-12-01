@@ -163,7 +163,7 @@ func analyze(notes []vault.Note, results []scan.Result, opts Options) Report {
 	}
 	sort.Strings(singletonTags)
 
-	sort.Slice(deadEnds, func(a, b int) bool {
+	sort.SliceStable(deadEnds, func(a, b int) bool {
 		if deadEnds[a].File != deadEnds[b].File {
 			return deadEnds[a].File < deadEnds[b].File
 		}
