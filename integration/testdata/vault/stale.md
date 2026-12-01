@@ -1,0 +1,2 @@
+# Stale
+[[alpha]]
