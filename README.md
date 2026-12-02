@@ -9,6 +9,8 @@ vault and reports what needs tending:
 - **stale notes**, ranked by how many other notes still depend on them
 - **singleton tags** used by exactly one note
 
+![gardener reporting on a demo vault](docs/screenshot.png)
+
 ## Quick start
 
 ```sh
